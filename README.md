@@ -5,17 +5,25 @@
 ![Active Directory](https://img.shields.io/badge/Active%20Directory-Hybrid%20Identity-0078D4?logo=microsoft)
 ![Status](https://img.shields.io/badge/Status-Active-brightgreen)
 
-Production-ready automation scripts for Windows Server and Active Directory environments, built as part of my infrastructure portfolio. Each project targets real-world enterprise scenarios — identity management, systems administration, and hybrid cloud integration — on the path toward Azure Cloud Architecture.
+Hardened, production-oriented automation scripts for Windows Server and Active Directory environments, built as part of my infrastructure portfolio. Each project targets real-world enterprise scenarios — identity management, systems administration, and hybrid cloud integration — on the path toward Azure Cloud Architecture.
 
 ---
 
 ## 📂 Projects
 
-| Project | Description | Stack |
-|---|---|---|
-| [Active Directory Corporate Onboarding](./active-directory-onboarding) | Bulk user provisioning from CSV with idempotency, secure password generation, dynamic OU creation, and persistent audit logging | PowerShell · AD DS · Windows Server 2022 |
+| Project | Version | Description | Stack |
+|---|---|---|---|
+| [Active Directory Corporate Onboarding](./active-directory-onboarding) | `v3.0.0` | Bulk user provisioning from UTF-8 CSV with `EmployeeID`-based idempotency, homonym/`UPN` collision resolution, protected dynamic OUs, CSPRNG passwords (separated NTFS-restricted export), single-DC pinning, `-WhatIf` dry-run, and UTF-8 audit logging | PowerShell · AD DS · Windows Server 2022 Core |
 
-> More scripts being added regularly. Each one targets a real sysadmin scenario with production-grade error handling and documentation.
+> More scripts are added regularly. Each one targets a real sysadmin scenario with defensive error handling, dry-run safety where applicable, and bilingual documentation.
+
+---
+
+## 🛡️ Standards & Security
+
+- **Code & Documentation:** Source code, comments, and logs are written in English; each README provides full parity in English and Spanish.
+- **Safe Automation Defaults:** Mutating scripts prioritize idempotency, explicit error handling (`-ErrorAction Stop` / `try/catch`), and `-WhatIf` simulation before changing directory state.
+- **Secret Hygiene:** Runtime logs (`*.log`), exported credential files (`credentials.csv`, `*.clixml`), and real employee datasets (`*-prod.csv`, `*-real.csv`, `*-confidential.csv`) are excluded via `.gitignore`.
 
 ---
 
@@ -23,9 +31,9 @@ Production-ready automation scripts for Windows Server and Active Directory envi
 
 - **Automation:** PowerShell 5.1 / 7
 - **Directory Services:** Active Directory Domain Services (AD DS)
-- **Cloud Bridge:** Microsoft Entra ID (Azure AD), Entra Connect
-- **Infrastructure:** Windows Server 2022 Core, VMware Fusion
-- **Management:** RSAT, Group Policy, DNS, DHCP
+- **Cloud Bridge:** Microsoft Entra ID (formerly Azure AD), Entra Connect, Microsoft Graph (planned)
+- **Infrastructure:** Windows Server 2022 Core (tested lab; scripts target 2012 R2–2025), VMware Fusion
+- **Management:** RSAT, DNS; Group Policy and DHCP (planned in roadmap)
 
 ---
 
@@ -46,15 +54,25 @@ Upcoming projects planned for this repository:
 
 # Portafolio de Automatización de Windows Server y Entornos Empresariales
 
-Scripts de automatización listos para producción en entornos de Windows Server y Active Directory, desarrollados como parte de mi portafolio de infraestructura. Cada proyecto aborda escenarios empresariales reales — gestión de identidades, administración de sistemas e integración con la nube híbrida — en el camino hacia la Arquitectura Cloud en Azure.
+Scripts de automatización endurecidos y orientados a producción para entornos de Windows Server y Active Directory, desarrollados como parte de mi portafolio de infraestructura. Cada proyecto aborda escenarios empresariales reales — gestión de identidades, administración de sistemas e integración con la nube híbrida — en el camino hacia la Arquitectura Cloud en Azure.
 
 ---
 
 ## 📂 Proyectos
 
-| Proyecto | Descripción | Stack |
-|---|---|---|
-| [Incorporación Corporativa en Active Directory](./active-directory-onboarding) | Aprovisionamiento masivo de usuarios desde CSV con idempotencia, generación segura de contraseñas, creación dinámica de OUs y registro de auditoría persistente | PowerShell · AD DS · Windows Server 2022 |
+| Proyecto | Versión | Descripción | Stack |
+|---|---|---|---|
+| [Incorporación Corporativa en Active Directory](./active-directory-onboarding) | `v3.0.0` | Aprovisionamiento masivo de usuarios desde CSV en UTF-8 con idempotencia por `EmployeeID`, resolución de colisiones de homónimos y `UPN`, OUs dinámicas protegidas, contraseñas CSPRNG (exportación separada con ACL NTFS restringida), fijación a un único DC, simulación `-WhatIf` y registro de auditoría en UTF-8 | PowerShell · AD DS · Windows Server 2022 Core |
+
+> Se añaden nuevos scripts de forma regular. Cada uno aborda un escenario real de administración de sistemas con manejo defensivo de errores, simulación segura cuando aplica y documentación bilingüe.
+
+---
+
+## 🛡️ Estándares y Seguridad
+
+- **Código y Documentación:** El código fuente, los comentarios y los logs están en inglés; cada README mantiene paridad completa entre inglés y español.
+- **Automatización Segura por Defecto:** Los scripts que aplican cambios priorizan la idempotencia, el manejo explícito de errores (`-ErrorAction Stop` / `try/catch`) y la simulación con `-WhatIf` antes de modificar el directorio.
+- **Higiene de Secretos:** Los logs en tiempo de ejecución (`*.log`), archivos de credenciales exportados (`credentials.csv`, `*.clixml`) y datos reales de empleados (`*-prod.csv`, `*-real.csv`, `*-confidential.csv`) quedan excluidos mediante `.gitignore`.
 
 ---
 
@@ -62,9 +80,9 @@ Scripts de automatización listos para producción en entornos de Windows Server
 
 - **Automatización:** PowerShell 5.1 / 7
 - **Servicios de Directorio:** Active Directory Domain Services (AD DS)
-- **Puente a la Nube:** Microsoft Entra ID (Azure AD), Entra Connect
-- **Infraestructura:** Windows Server 2022 Core, VMware Fusion
-- **Gestión:** RSAT, Group Policy, DNS, DHCP
+- **Puente a la Nube:** Microsoft Entra ID (antes Azure AD), Entra Connect, Microsoft Graph (planificado)
+- **Infraestructura:** Windows Server 2022 Core (laboratorio verificado; compatibilidad 2012 R2–2025), VMware Fusion
+- **Gestión:** RSAT, DNS; Group Policy y DHCP (planificados en la hoja de ruta)
 
 ---
 
@@ -72,13 +90,15 @@ Scripts de automatización listos para producción en entornos de Windows Server
 
 Próximos proyectos planificados para este repositorio:
 
-- `ad-account-audit/` — Reporte de cuentas inactivas, contraseñas que nunca caducan y usuarios obsoletos
+- `ad-account-audit/` — Reporte de cuentas obsoletas, contraseñas que nunca caducan y usuarios inactivos
 - `disk-space-report/` — Reporte de espacio en disco en múltiples servidores exportado a HTML/CSV vía CIM
 - `gpo-backup/` — Backup automatizado de objetos de directiva de grupo con versionado por timestamp
 - `entra-id-provisioning/` — Aprovisionamiento nativo en la nube mediante Microsoft Graph API (módulo PS)
+
+*Mantenido por Ricardo Leal — IT Infrastructure & Systems Administration | Cloud & Hybrid Infrastructure | Azure · AD DS · PowerShell · ITIL*
 
 </details>
 
 ---
 
-*Maintained by Ricardo Leal — Senior Systems Administrator | Cloud & Hybrid Infrastructure | Azure · AD DS · PowerShell · ITIL*
+*Maintained by Ricardo Leal — IT Infrastructure & Systems Administration | Cloud & Hybrid Infrastructure | Azure · AD DS · PowerShell · ITIL*

@@ -6,6 +6,7 @@
 .DS_Store
 .AppleDouble
 .LSOverride
+._*
 
 # --- Windows system files ---
 Thumbs.db
@@ -13,10 +14,16 @@ Desktop.ini
 $RECYCLE.BIN/
 
 # --- PowerShell runtime artifacts ---
-# Log files generated at script runtime — may contain plaintext passwords
+# Runtime/audit logs (legacy v2.x logs may contain plaintext passwords)
 *.log
 
-# --- Sensitive data overrides ---
+# --- Credentials & sensitive data ---
+# Temporary passwords exported by v3.0.0+ (default and custom -CredentialPath names)
+credentials.csv
+credentials-*.csv
+*-credentials.csv
+*.clixml
+
 # Never commit production or real employee CSV files
 *-prod.csv
 *-real.csv
